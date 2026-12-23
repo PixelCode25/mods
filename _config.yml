@@ -23,6 +23,18 @@ description: Community-developed mods made for Starling. Each one was reviewed b
 baseurl: "/mods" # the subpath of your site, e.g. /blog
 url: "https://starling.vasys.ru" # the base hostname & protocol for your site, e.g. http://example.com
 
+collections:
+  mods:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: mods
+    values:
+      layout: default
+
 # Build settings
 # theme:
 
