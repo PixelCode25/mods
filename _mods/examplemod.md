@@ -18,6 +18,12 @@ screenshot:
 download: "https://github.com/aiadam36/examplemod/releases"
 ---
 
+This seems to be the first ever mod here, well if only it wasn't for reference
+
 - This mod add absolutely nothing
 - It doesn't even exist
 - Yes, this is solely for your reference
+
+I hope you don't spend 7 hours trying to dig into this mod background because it doesn't even exist
+
+Anyway, good luck on your mod if you're reading this
