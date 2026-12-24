@@ -17,3 +17,7 @@ screenshot:
 
 download: "https://github.com/aiadam36/examplemod/releases"
 ---
+
+- This mod add absolutely nothing
+- It doesn't even exist
+- Yes, this is solely for your reference
