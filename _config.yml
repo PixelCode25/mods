@@ -33,7 +33,7 @@ defaults:
       path: ""
       type: mods
     values:
-      layout: default
+      layout: mod
 
 # Build settings
 # theme:
