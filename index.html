@@ -2,21 +2,22 @@
 layout: default
 ---
 
-<main>
-  <header>
+<main class="wrap">
+  <header class="page-heading">
+    <span class="eyebrow">COMMUNITY DIRECTORY</span>
     <h1>Mods</h1>
-    <p>Browse available Starling mods.</p>
+    <p>Community-built additions for Starling, collected in one place.</p>
   </header>
 
-  <section>
+  <section class="mod-grid" aria-label="Available mods">
     {% assign mods = site.mods | sort: "name" %}
 
     {% for mod in mods %}
-      <article>
-        <a href="{{ mod.url | relative_url }}">
+      <article class="mod-card">
+        <a class="card-title" href="{{ mod.url | relative_url }}">
           {% if mod.icon %}
             <img
-              src="{{ mod.icon }}"
+              src="{{ mod.icon | relative_url }}"
               alt=""
               width="48"
               height="48"
@@ -27,9 +28,9 @@ layout: default
           <h2>{{ mod.name }}</h2>
         </a>
 
-        <p>{{ mod.description | strip }}</p>
+        <p class="card-description">{{ mod.description | strip }}</p>
 
-        <span>{{ mod.author }}</span>
+        <span class="card-author">BY {{ mod.author }}</span>
       </article>
     {% else %}
       <p>No mods available yet.</p>

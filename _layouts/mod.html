@@ -2,12 +2,13 @@
 layout: default
 ---
 
+<main class="wrap mod-detail">
 <article>
 
-  <header>
+  <header class="detail-heading">
 
     <img
-      src="{{ page.icon }}"
+      src="{{ page.icon | relative_url }}"
       alt="{{ page.name }} icon"
     >
 
@@ -18,7 +19,7 @@ layout: default
 
   </header>
 
-  <section>
+  <section class="detail-section">
 
     <h2>Information</h2>
 
@@ -35,18 +36,18 @@ layout: default
 
   </section>
 
-  <section>
+  <section class="detail-section mod-copy">
     {{ content }}
   </section>
 
   {% if page.screenshot %}
-    <section>
+    <section class="detail-section screenshots">
 
       <h2>Screenshots</h2>
 
       {% for screenshot in page.screenshot %}
         <img
-          src="{{ screenshot }}"
+          src="{{ screenshot | relative_url }}"
           alt="{{ page.name }} screenshot {{ forloop.index }}"
         >
       {% endfor %}
@@ -54,7 +55,7 @@ layout: default
     </section>
   {% endif %}
 
-  <section>
+  <section class="detail-section link-section">
 
     <h2>Links</h2>
 
@@ -75,3 +76,4 @@ layout: default
   </section>
 
 </article>
+</main>
