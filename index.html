@@ -1,3 +1,38 @@
 ---
 layout: default
 ---
+
+<main>
+  <header>
+    <h1>Mods</h1>
+    <p>Browse available Starling mods.</p>
+  </header>
+
+  <section>
+    {% assign mods = site.mods | sort: "name" %}
+
+    {% for mod in mods %}
+      <article>
+        <a href="{{ mod.url | relative_url }}">
+          {% if mod.icon %}
+            <img
+              src="{{ mod.icon }}"
+              alt=""
+              width="48"
+              height="48"
+              loading="lazy"
+            >
+          {% endif %}
+
+          <h2>{{ mod.name }}</h2>
+        </a>
+
+        <p>{{ mod.description | strip }}</p>
+
+        <span>{{ mod.author }}</span>
+      </article>
+    {% else %}
+      <p>No mods available yet.</p>
+    {% endfor %}
+  </section>
+</main>
