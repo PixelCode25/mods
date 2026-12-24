@@ -128,6 +128,34 @@ class CheckSiteTests(unittest.TestCase):
                   "icon: \"https://example.com/i.png\"\n---\nBody.\n")
             self.assertEqual(check_site.check(root), [])
 
+    def test_reference_escaping_the_site_root_is_detected(self):
+        # A ref that climbs out of the site and lands on a real file outside is not valid site content:
+        # resolving to an existing file must still be reported, not pass silently.
+        with tempfile.TemporaryDirectory() as d:
+            outer = Path(d)
+            root = outer / "site"
+            root.mkdir()
+            make_site(root)
+            write(outer, "secret.css", "body{}")
+            index = root / "index.html"
+            index.write_text(index.read_text() + '<a href="../secret.css">outside</a>\n', encoding="utf-8")
+            problems = check_site.check(root)
+            self.assertTrue(any("secret.css" in p for p in problems), problems)
+
+    def test_mod_local_icon_escaping_the_site_root_is_detected(self):
+        with tempfile.TemporaryDirectory() as d:
+            outer = Path(d)
+            root = outer / "site"
+            root.mkdir()
+            make_site(root)
+            write(outer, "secret-icon.png", "not an icon")
+            write(root, "_mods/localmod.md",
+                  "---\nid: localmod\nname: \"Local\"\ntype: smod\n"
+                  "description: >\n  x\nauthor: someone\nlicense: MIT\n"
+                  'icon: "../../secret-icon.png"\n---\nBody.\n')
+            problems = check_site.check(root)
+            self.assertTrue(any("secret-icon.png" in p for p in problems), problems)
+
     def test_real_repo_passes(self):
         root = Path(__file__).resolve().parent.parent
         self.assertEqual(check_site.check(root), [])

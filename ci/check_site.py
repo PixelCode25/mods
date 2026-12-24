@@ -153,21 +153,26 @@ def check(root: Path):
                 continue
             # Root-absolute refs are relative to the Jekyll baseurl root,
             # i.e. this repo root (e.g. /assets/...). '/' alone is a route.
-            if parsed_path.startswith("/"):
-                target = root / parsed_path.lstrip("/")
-            else:
-                target = path.parent / parsed_path
             if parsed_path.startswith("/") and parsed_path.strip("/") == "":
+                continue
+            if parsed_path.startswith("/"):
+                target = (root / parsed_path.lstrip("/")).resolve()
+            else:
+                target = (path.parent / parsed_path).resolve()
+            try:
+                target_rel = target.relative_to(root)
+            except ValueError:
+                report(rel, f"broken local reference '{raw}' (escapes the site root)")
                 continue
             if not target.exists():
                 # Jekyll pages: a ref like /mods/foo/ maps to _mods/foo.md
-                stem_rel = target.relative_to(root).as_posix().strip("/")
+                stem_rel = target_rel.as_posix().strip("/")
                 plain = root / (stem_rel + ".md")
                 html = root / (stem_rel + ".html")
                 plain2 = root / stem_rel
                 if plain.exists() or html.exists() or plain2.exists():
                     continue
-                report(rel, f"broken local reference '{raw}' (missing: {target.relative_to(root).as_posix()})")
+                report(rel, f"broken local reference '{raw}' (missing: {target_rel.as_posix()})")
 
         # 2. {% include x %} must exist in _includes/.
         for m in INCLUDE_RE.finditer(text):
@@ -213,9 +218,15 @@ def check(root: Path):
                 p = unquote(urlparse(v).path)
                 if not looks_like_file(p):
                     continue
-                target = (root / p.lstrip("/")) if p.startswith("/") else (mods_dir / p)
+                target = ((root / p.lstrip("/")) if p.startswith("/") else (mods_dir / p)).resolve()
+                kind = "icon" if v in keys.get("icon", []) else "screenshot"
+                try:
+                    target.relative_to(root)
+                except ValueError:
+                    report(rel, f"broken local {kind} reference '{v}' (escapes the site root)")
+                    continue
                 if not target.exists():
-                    report(rel, f"broken local {('icon' if v in keys.get('icon', []) else 'screenshot')} reference '{v}'")
+                    report(rel, f"broken local {kind} reference '{v}'")
 
     return problems
 
