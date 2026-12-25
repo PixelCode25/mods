@@ -13,8 +13,9 @@ step is needed before running it.
 
 The rules enforced here are documented in README.md ("How to add a mod").
 They were derived from the front matter of the existing mods and from the
-fields the layouts actually consume (``_layouts/mod.html`` and
-``index.html``); nothing is hardcoded to specific mod names or URLs.
+fields the layouts actually consume (``_layouts/mod.html``,
+``_includes/head.html`` and ``index.html``); nothing is hardcoded to
+specific mod names or URLs.
 """
 
 from __future__ import annotations
@@ -26,8 +27,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
 
-REQUIRED_STRING_FIELDS = ("id", "name", "type", "description", "author", "license", "icon")
-OPTIONAL_FIELDS = ("screenshot", "source", "download")
+REQUIRED_STRING_FIELDS = ("id", "name", "type", "summary", "description", "author", "license", "icon")
+OPTIONAL_FIELDS = ("image", "screenshot", "source", "download")
 KNOWN_FIELDS = frozenset(REQUIRED_STRING_FIELDS + OPTIONAL_FIELDS + ("layout",))
 
 # Values of ``type`` seen in the index so far. Anything else is only a
@@ -384,7 +385,7 @@ def validate_file(path: Path, root: Path, report: Report, seen_ids: dict[str, Pa
     if isinstance(icon, str) and icon.strip():
         check_url_or_path(icon, "icon", path, root, report)
 
-    for key in ("source", "download"):
+    for key in ("source", "download", "image"):
         if key in data and data[key] is not None:
             check_url_or_path(data[key], key, path, root, report)
 

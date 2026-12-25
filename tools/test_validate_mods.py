@@ -35,6 +35,7 @@ VALID_MOD = """---
 id: {slug}
 name: {name}
 type: smod
+summary: "A generated test mod for the validator."
 description: >
   A generated test mod used only
   to exercise the validator.
@@ -42,6 +43,7 @@ author: tester
 license: MIT
 source: "https://example.com/{slug}"
 icon: "https://example.com/{slug}/icon.png"
+image: "https://example.com/{slug}/banner.png"
 screenshot:
   - "https://example.com/{slug}/shot.png"
 download: "https://example.com/{slug}/releases"
@@ -120,6 +122,16 @@ class ValidatorCases(unittest.TestCase):
         report = self.run_in_process()
         self.assertEqual(report.issues, [])
 
+    def test_image_is_optional(self) -> None:
+        self.write("goodmod.md", drop_field(mod(), "image"))
+        report = self.run_in_process()
+        self.assertEqual(report.issues, [])
+
+    def test_local_relative_image_that_exists_passes(self) -> None:
+        self.write("goodmod.md", mod(image='"/assets/img/local-icon.png"'))
+        report = self.run_in_process()
+        self.assertEqual(report.issues, [])
+
     def test_unknown_type_is_warning_not_error(self) -> None:
         self.write("goodmod.md", mod(type="texturepack"))
         report = self.run_in_process()
@@ -140,8 +152,12 @@ class ValidatorCases(unittest.TestCase):
                 self.write("goodmod.md", drop_field(mod(), key))
                 self.assert_detected(f"missing required field '{key}'")
 
+    def test_missing_summary_detected(self) -> None:
+        self.write("goodmod.md", drop_field(mod(), "summary"))
+        self.assert_detected("missing required field 'summary'")
+
     def test_empty_required_field_detected(self) -> None:
-        for key in ("name", "author", "license", "description"):
+        for key in ("name", "author", "license", "summary", "description"):
             with self.subTest(empty=key):
                 self.write("goodmod.md", mod(**{key: "" if key != "description" else "\n  "}))
                 self.assert_detected(key)
@@ -178,6 +194,9 @@ class ValidatorCases(unittest.TestCase):
             ("icon", '"//example.com/icon.png"'),
             ("source", '"not a url"'),
             ("download", '"https://example.com/re leases"'),
+            ("image", '"https://"'),
+            ("image", '"ftp://example.com/banner.png"'),
+            ("image", '"not a url"'),
         ]
         for field, value in bad_values:
             with self.subTest(value=value):
@@ -186,6 +205,10 @@ class ValidatorCases(unittest.TestCase):
 
     def test_missing_local_file_detected(self) -> None:
         self.write("goodmod.md", mod(icon='"/assets/img/does-not-exist.png"'))
+        self.assert_detected("assets/img/does-not-exist.png")
+
+    def test_missing_local_image_detected(self) -> None:
+        self.write("goodmod.md", mod(image='"/assets/img/does-not-exist.png"'))
         self.assert_detected("assets/img/does-not-exist.png")
 
     def test_parent_directory_escape_detected(self) -> None:

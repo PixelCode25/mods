@@ -28,19 +28,21 @@ other, so the validator rejects them.
 
 ### Front matter fields
 
-Every field below, except `screenshot`, `source` and `download`, is
-required. The templates fail silently on missing fields (they render empty
-strings), so the validator is what catches omissions.
+Every field below, except `image`, `screenshot`, `source` and `download`,
+is required. The templates fail silently on missing fields (they render
+empty strings), so the validator is what catches omissions.
 
 | Field | Type | Required | Used by | Notes |
 | --- | --- | --- | --- | --- |
 | `id` | string (slug) | yes | — (identity) | Must equal the file name without `.md`, lowercase slug: `^[a-z0-9][a-z0-9_-]*$`. Unique across the index. |
-| `name` | string | yes | index card, detail page | Display name, e.g. `"Example Mod"`. The index is sorted by this field. |
+| `name` | string | yes | index card, detail page, meta title | Display name, e.g. `"Example Mod"`. The index is sorted by this field. |
 | `type` | string | yes | detail page | Kind of mod. The only value in use so far is `smod`. Anything else is accepted by the templates but flagged by the validator as a warning: introduce it deliberately and document it here. |
-| `description` | string | yes | index card, detail page | Short plain-text summary shown on the card and the detail page. Use a YAML folded block (`description: >` followed by indented lines) for multi-line text so line breaks become spaces. The templates apply `strip`, so a trailing newline is fine. |
+| `summary` | string | yes | index card, meta description fallback | Short plain-text summary shown on the index card. Use a YAML folded block (`summary: >` followed by indented lines) for multi-line text so line breaks become spaces. The template applies `strip`, so a trailing newline is fine. |
+| `description` | string | yes | detail page, meta description | Longer plain-text description shown on the detail page and used for the page metadata. Use a folded block (`description: >`) for multi-line text. |
 | `author` | string | yes | index card ("BY …"), detail page | Username or display name of the author, e.g. `aiadam36`. |
 | `license` | string | yes | detail page | SPDX-style identifier such as `MIT`. Quote it if it looks like a number or boolean. |
 | `icon` | string (URL or path) | yes | index card (48×48), detail page header | Square icon image. Host it somewhere stable and give its `https://` URL, or commit the image in this repository and reference its path (see below). |
+| `image` | string (URL or path) | no | social preview (`og:image`) | Banner image for link previews. When present, `_includes/head.html` adds an `og:image` tag (via `absolute_url`) and the large-image Twitter card; when absent, both are omitted. |
 | `screenshot` | list of strings (URLs or paths) | no | detail page gallery | One image per `- ...` line under the key. Omit the field entirely if there are no screenshots; an empty list is an error. |
 | `source` | string (URL) | no | detail page "Source" link | Repository URL of the mod's source code. The link is only rendered when the field is present. |
 | `download` | string (URL) | no | detail page "Download" link | Where to download the mod (a release page URL is fine — see `examplemod`). Only rendered when present. |
@@ -61,7 +63,7 @@ Rules that apply to all fields:
 
 ### Images: URLs or repository paths
 
-`icon` and every `screenshot` entry accept either form:
+`icon`, `image` and every `screenshot` entry accept either form:
 
 - An absolute `http://`/`https://` URL (this is what `examplemod` does,
   hosting its images on `static.adamiskandar.com`). This is the simplest
@@ -72,9 +74,12 @@ Rules that apply to all fields:
   shipping a broken image. Paths must not contain `..`.
 
 Either way, URLs must not contain spaces (encode them as `%20`) and should
-use forward slashes. `source` and `download` are links, not images: the
-validator requires them to be well-formed `http(s)` URLs (or, generously,
-existing local paths), and the templates link to them as-is.
+use forward slashes. `icon` and `screenshot` are passed through Jekyll's
+`relative_url`, while `image` is passed through `absolute_url` for link
+previews; both filters work with repository paths. `source` and `download`
+are links, not images: the validator requires them to be well-formed
+`http(s)` URLs (or, generously, existing local paths), and the templates
+link to them as-is.
 
 ### Body
 
@@ -93,6 +98,8 @@ empty of real content because the mod does not exist.
 id: examplemod
 name: "Example Mod"
 type: smod
+summary: >
+  This is example mod
 description: >
   This is example mod
   which acts as example
@@ -102,6 +109,7 @@ author: aiadam36
 license: MIT
 source: "https://github.com/aiadam36/examplemod"
 icon: "https://static.adamiskandar.com/images/examplemod/icon.png"
+image: "https://static.adamiskandar.com/images/examplemod/banner.png"
 screenshot:
   - "https://static.adamiskandar.com/images/examplemod/in-game1.png"
   - "https://static.adamiskandar.com/images/examplemod/in-game2.png"
@@ -109,7 +117,7 @@ screenshot:
 download: "https://github.com/aiadam36/examplemod/releases"
 ---
 
-- This mod add absolutely nothing
+This seems to be the first ever mod here, well if only it wasn't for reference
 ```
 
 ## Validating your mod
@@ -146,13 +154,16 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 ## Known inconsistencies in the current index
 
-Documented for honesty, derived from the only mod file currently in
-`_mods/` (`examplemod.md`, the reference example):
+Documented for honesty, derived from the mod files in `_mods/` and the
+templates that render them:
 
-- **Only one mod exists, and it is the example.** Every "rule" above is
-  inferred from that single file plus the fields the two layouts actually
-  read (`index.html`, `_layouts/mod.html`). If a real mod disagrees with
-  this document, the templates win and this README should be updated.
+- **Rules come from the current mods and templates.** The index started
+  with `examplemod.md` and now has several community mods, all using the
+  same front matter. The rules above are inferred from those files plus
+  the fields the templates actually read (`index.html`,
+  `_layouts/mod.html`, `_includes/head.html`). If a real mod disagrees
+  with this document, the templates win and this README (and
+  `tools/validate_mods.py`) should be updated.
 - **The example mod does not exist.** Its `source` and `download` URLs
   point to a GitHub repository/releases page that were never published,
   and the screenshots host does not serve them either. They are
@@ -167,10 +178,11 @@ Documented for honesty, derived from the only mod file currently in
 - **A blank line separates `screenshot` from `download` in the example
   file.** It is harmless YAML, but it is not a formatting rule; do not
   treat it as one.
-- **All image URLs in the example are absolute `https://` URLs.**
-  Repository-relative paths also work (the templates pipe values through
-  Jekyll's `relative_url`), but no current mod exercises that form; the
-  validator supports and checks both.
+- **All image URLs in the current mods are absolute `https://` URLs.**
+  Repository-relative paths also work (the templates pipe `icon` and
+  `screenshot` through Jekyll's `relative_url`, and `image` through
+  `absolute_url`), but no current mod exercises that form; the validator
+  supports and checks both.
 
 ## Building the site locally
 
