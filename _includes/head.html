@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 {% assign meta_title = page.name | default: site.title %}
-{% assign meta_description = page.description | default: site.description | strip_html | strip_newlines | escape %}
+{% assign meta_description = page.summary | default: site.description | strip_html | strip_newlines | escape %}
 <title>{{ meta_title | escape }}</title>
 <meta name="description" content="{{ meta_description }}">
 <meta name="theme-color" content="#07080A">
