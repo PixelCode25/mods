@@ -1,0 +1,12 @@
+{
+  "letmeafk": {
+    "asset": "letmeafk-1.1.2.smod",
+    "download_url": "https://github.com/SkyeSlav/letmeafk/releases/download/letmeafk/v1.1.2/letmeafk-1.1.2.smod",
+    "name": "LetMeAFK",
+    "published_at": "2026-12-07T16:32:24Z",
+    "sha256": "9790672621edfc9a1d8eb3d4bb02b285a55f27b76b5dcb13a80627ef3718ed74",
+    "size": 48736,
+    "tag": "letmeafk/v1.1.2",
+    "version": "1.1.2"
+  }
+}
