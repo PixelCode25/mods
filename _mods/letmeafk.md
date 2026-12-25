@@ -2,6 +2,7 @@
 id: letmeafk
 name: "LetMeAFK"
 type: smod
+summary: "Keeps you from going AFK on Starling, with timed actions and auto-logout."
 description: "Keeps you from going AFK: timed jumps, sneak, swing, punch, use, a WASD walk cycle, camera moves, spin, auto-eat, hotbar shuffling, offhand swaps, inventory opens, chat messages, auto-commands, auto-disconnect, disconnect on damage and auto-logout. Many servers forbid AFK automation — check the rules first."
 author: SkyeSlav
 license: MIT

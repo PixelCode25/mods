@@ -2,6 +2,8 @@
 id: examplemod
 name: "Example Mod"
 type: smod
+summary: >
+  This is example mod
 description: >
   This is example mod
   which acts as example
