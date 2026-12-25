@@ -1,4 +1,14 @@
 {
+  "durability-ping": {
+    "asset": "durability_ping-1.0.0.smod",
+    "download_url": "https://github.com/SkyeSlav/durability-ping/releases/download/v1.0.0/durability_ping-1.0.0.smod",
+    "name": "Durability Ping",
+    "published_at": "2026-12-17T04:25:09Z",
+    "sha256": "015b3e227acef8f910956f300129462736061a05e2df0e0b719e33e14f6d9cd6",
+    "size": 602737,
+    "tag": "v1.0.0",
+    "version": "1.0.0"
+  },
   "letmeafk": {
     "asset": "letmeafk-1.1.2.smod",
     "download_url": "https://github.com/SkyeSlav/letmeafk/releases/download/letmeafk/v1.1.2/letmeafk-1.1.2.smod",
@@ -7,6 +17,36 @@
     "sha256": "9790672621edfc9a1d8eb3d4bb02b285a55f27b76b5dcb13a80627ef3718ed74",
     "size": 48736,
     "tag": "letmeafk/v1.1.2",
+    "version": "1.1.2"
+  },
+  "letmefish": {
+    "asset": "auto_fishing-1.1.2.smod",
+    "download_url": "https://github.com/SkyeSlav/letmefish/releases/download/auto_fishing/v1.1.2/auto_fishing-1.1.2.smod",
+    "name": "LetMeFish",
+    "published_at": "2026-12-07T16:11:54Z",
+    "sha256": "aed352b0f2639fa430194fdbd7ce87e1e57d6157b51c21f39138441aea00e3fc",
+    "size": 39536,
+    "tag": "auto_fishing/v1.1.2",
+    "version": "1.1.2"
+  },
+  "letmein": {
+    "asset": "autologin-1.2.2.smod",
+    "download_url": "https://github.com/SkyeSlav/letmein/releases/download/autologin/v1.2.2/autologin-1.2.2.smod",
+    "name": "LetMeIn",
+    "published_at": "2026-12-07T15:56:18Z",
+    "sha256": "820c1af9b7325cab6e2b645b674986b657435decfcce7059abf17c7e022378fa",
+    "size": 32098,
+    "tag": "autologin/v1.2.2",
+    "version": "1.2.2"
+  },
+  "locator-heads": {
+    "asset": "locator_heads-1.1.2.smod",
+    "download_url": "https://github.com/SkyeSlav/locator-heads/releases/download/locator_heads/v1.1.2/locator_heads-1.1.2.smod",
+    "name": "Locator Heads",
+    "published_at": "2026-12-07T16:20:57Z",
+    "sha256": "a0d41eaf4c46081d1909be2ef93c087f745437b8d1027ef007701c3a41ab469e",
+    "size": 39164,
+    "tag": "locator_heads/v1.1.2",
     "version": "1.1.2"
   }
 }
