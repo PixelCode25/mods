@@ -29,6 +29,8 @@ INCLUDE_RE = re.compile(r"""\{%-?\s*include\s+(?:"([^"]+)"|'([^']+)'|([^\s%]+))"
 LAYOUT_RE = re.compile(r"^\s*layout:\s*([A-Za-z0-9_.\-/]+)\s*$", re.M)
 FIELD_RE = re.compile(r"\b(?:page|mod)\.([A-Za-z_][A-Za-z0-9_]*)")
 LIQUID_RE = re.compile(r"\{\{.*?\}\}|\{%.*?%\}", re.S)
+# Supplied by Jekyll for every page/document, never front matter to ask mods for.
+JEKYLL_BUILTIN_FIELDS = {"url", "content", "layout", "path", "collection", "relative_path"}
 
 
 def iter_text_files(root: Path):
@@ -84,7 +86,7 @@ def template_consumed_fields(root: Path):
         if not path.is_file():
             continue
         for m in FIELD_RE.finditer(path.read_text(encoding="utf-8", errors="ignore")):
-            if m.group(1) not in {"url", "content", "layout"}:
+            if m.group(1) not in JEKYLL_BUILTIN_FIELDS:
                 fields.add(m.group(1))
     return fields
 

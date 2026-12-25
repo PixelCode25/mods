@@ -156,6 +156,18 @@ class CheckSiteTests(unittest.TestCase):
             problems = check_site.check(root)
             self.assertTrue(any("secret-icon.png" in p for p in problems), problems)
 
+    def test_jekyll_builtin_page_fields_are_not_required_front_matter(self):
+        # page.collection and page.path come from Jekyll, not from a mod's front matter.
+        with tempfile.TemporaryDirectory() as d:
+            root = make_site(Path(d))
+            write(root, "_includes/head.html",
+                  '{% if page.collection == "mods" %}<meta name="x" content="1">{% endif %}\n'
+                  '<link rel="stylesheet" href="{{ \'/assets/css/style.css\' | relative_url }}">\n')
+            mod = root / "_layouts/mod.html"
+            mod.write_text(mod.read_text() + '{% assign id = page.path | split: "/" | last %}\n',
+                           encoding="utf-8")
+            self.assertEqual(check_site.check(root), [])
+
     def test_real_repo_passes(self):
         root = Path(__file__).resolve().parent.parent
         self.assertEqual(check_site.check(root), [])
