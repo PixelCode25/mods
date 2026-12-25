@@ -8,6 +8,7 @@ author: SkyeSlav
 license: MIT
 source: "https://github.com/SkyeSlav/letmeafk"
 icon: "https://raw.githubusercontent.com/SkyeSlav/letmeafk/refs/heads/main/smod/icon.png"
+image: "https://raw.githubusercontent.com/SkyeSlav/letmeafk/refs/heads/main/banner.png"
 screenshot:
   - "https://raw.githubusercontent.com/SkyeSlav/letmeafk/refs/heads/main/smod/page/letmeafk-timer.jpg"
 

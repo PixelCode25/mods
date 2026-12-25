@@ -13,6 +13,7 @@ author: aiadam36
 license: MIT
 source: "https://github.com/aiadam36/examplemod"
 icon: "https://static.adamiskandar.com/images/examplemod/icon.png"
+image: "https://static.adamiskandar.com/images/examplemod/banner.png"
 screenshot:
   - "https://static.adamiskandar.com/images/examplemod/in-game1.png"
   - "https://static.adamiskandar.com/images/examplemod/in-game2.png"

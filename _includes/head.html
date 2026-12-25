@@ -1,8 +1,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>{{ site.title }}</title>
-<meta name="description" content="{{ site.description }}">
+{% assign meta_title = page.name | default: site.title %}
+{% assign meta_description = page.description | default: site.description | strip_html | strip_newlines | escape %}
+<title>{{ meta_title | escape }}</title>
+<meta name="description" content="{{ meta_description }}">
 <meta name="theme-color" content="#07080A">
+
+<meta property="og:title" content="{{ meta_title | escape }}">
+<meta property="og:description" content="{{ meta_description }}">
+<meta property="og:type" content="website">
+
+{% if page.image %}
+  <meta property="og:image" content="{{ page.image | absolute_url }}">
+{% endif %}
 
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
